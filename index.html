@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VANGUARD SECURE VAULT</title>
+    <style>
+        body { background-color: #050505; color: #00ffcc; font-family: 'Courier New', Courier, monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; text-shadow: 0 0 5px #00ffcc; }
+        #overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.1), rgba(0,0,0,0.1) 1px, transparent 1px, transparent 2px); pointer-events: none; z-index: 10; }
+        .container { border: 2px solid #00ffcc; padding: 40px; background: rgba(0, 20, 10, 0.8); box-shadow: 0 0 20px #00ffcc80; text-align: center; max-width: 80%; z-index: 5; }
+        h1 { font-size: 24px; margin-bottom: 20px; letter-spacing: 5px; animation: flicker 2s infinite; }
+        input { background: transparent; border: 1px solid #00ffcc; color: #00ffcc; padding: 10px; font-size: 18px; text-align: center; width: 300px; outline: none; margin-bottom: 20px; }
+        button { background: #00ffcc; color: #050505; border: none; padding: 10px 20px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #fff; box-shadow: 0 0 15px #fff; }
+        #status { margin-top: 20px; font-weight: bold; height: 20px; }
+        #reveal-container { display: none; margin-top: 20px; }
+        #reveal-container img { max-width: 100%; border: 2px solid #fff; box-shadow: 0 0 30px #fff; }
+        @keyframes flicker { 0% { opacity: 1; } 5% { opacity: 0.8; } 10% { opacity: 1; } 15% { opacity: 0.9; } 20% { opacity: 1; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div id="overlay"></div>
+    <div class="container" id="login-box">
+        <h1>ACCESS ENCRYPTED FILE</h1>
+        <p>ENTER LEVEL 5 AUTHORIZATION CODE:</p>
+        <input type="text" id="passcode" placeholder="---- ---- ----" autocomplete="off">
+        <br>
+        <button onclick="checkCode()">DECRYPT</button>
+        <div id="status"></div>
+    </div>
+
+    <div class="container" id="reveal-container">
+        <h1>DECRYPTION SUCCESSFUL</h1>
+        <p>RECOVERED IMAGE DATA:</p>
+        <img src="YOUR_CURSED_IMAGE_URL_HERE.jpg" alt="DECRYPTED DATA">
+        <br><br>
+        <button onclick="location.reload()">LOCK VAULT</button>
+    </div>
+
+    <script>
+        // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
+        const API_URL = "https://script.google.com/macros/s/AKfycbwf2vKRA3XSegRC-r3f9vGyzl_8K4LL_yHv903dhj9p2_StpGwLdhifnTuhfk08DKIM/exec";
+
+        async function checkCode() {
+            const code = document.getElementById('passcode').value.trim().toUpperCase();
+            const status = document.getElementById('status');
+            
+            if (!code) return;
+            status.innerText = "AUTHENTICATING...";
+
+            try {
+                const response = await fetch(`${API_URL}?code=${code}`);
+                const result = await response.text();
+
+                if (result === "SUCCESS") {
+                    document.getElementById('login-box').style.display = 'none';
+                    document.getElementById('reveal-container').style.display = 'block';
+                } else if (result === "ALREADY_USED") {
+                    status.innerText = "ERROR: CODE EXPIRED / ALREADY REDEEMED";
+                    status.style.color = "#ff3333";
+                } else {
+                    status.innerText = "ERROR: INVALID AUTHORIZATION CODE";
+                    status.style.color = "#ff3333";
+                }
+            } catch (err) {
+                status.innerText = "CONNECTION ERROR. TRY AGAIN.";
+                console.error(err);
+            }
+        }
+    </script>
+</body>
+</html>
